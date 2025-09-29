@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampanye Privasi & Keamanan Data Pribadi</title>
+    <style>
+        /* Variabel Warna */
+        :root {
+            --dark-blue: #0a1931;
+            --medium-blue: #185abd;
+            --light-blue: #4fc3f7;
+            --galaxy-blue: #1a237e;
+            --accent: #00bcd4;
+            --text-light: #f5f5f5;
+            --text-dark: #333;
+        }
+        
+        /* Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, var(--dark-blue), var(--galaxy-blue));
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(10, 25, 49, 0.8);
+            border-bottom: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(26, 35, 126, 0.3)"/></svg>');
+            background-size: cover;
+            z-index: -1;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--light-blue);
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(10, 25, 49, 0.9);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 5px 15px;
+        }
+        
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            background: var(--accent);
+            color: var(--dark-blue);
+        }
+        
+        /* Main Content */
+        .page {
+            display: none;
+            padding: 30px 0;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Card Styles */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card h3 {
+            color: var(--light-blue);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 10px;
+        }
+        
+        .card p {
+            margin-bottom: 20px;
+        }
+        
+        .read-more {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark-blue);
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .read-more:hover {
+            background: var(--light-blue);
+            transform: scale(1.05);
+        }
+        
+        /* Content Pages */
+        .content-page {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .content-page h2 {
+            color: var(--light-blue);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .image-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-gallery img:hover {
+            transform: scale(1.03);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background: rgba(10, 25, 49, 0.8);
+            border-top: 1px solid var(--accent);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Prevention Steps Styles */
+
+.protocol-step {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    position: relative;
+}
+
+.step-number {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: #ff6b6b;
+    color: white;
+    border-radius: 50%;
+    line-height: 40px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.protocol-step p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .step {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .step-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .checklist-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .protocol-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Prevention Steps Styles */
+.prevention-steps {
+    margin: 30px 0;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    transition: all 0.3s ease;
+}
+
+.step:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+}
+
+.step-icon {
+    font-size: 2rem;
+    margin-right: 20px;
+    min-width: 60px;
+    text-align: center;
+}
+
+.step-content h3 {
+    color: var(--light-blue);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.step-content ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.step-content li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.step-content li:before {
+    content: "•";
+    color: var(--accent);
+    position: absolute;
+    left: 0;
+    font-size: 1.2rem;
+}
+
+/* Security Checklist */
+.security-checklist {
+    margin: 40px 0;
+    padding: 25px;
+    background: rgba(0, 188, 212, 0.1);
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+}
+
+.security-checklist h3 {
+    color: var(--light-blue);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.checklist-category {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.checklist-category h4 {
+    color: var(--accent);
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 8px;
+}
+
+.checklist-item {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.checklist-item:last-child {
+    border-bottom: none;
+}
+
+/* Emergency Protocol */
+.emergency-protocol {
+    margin: 40px 0;
+    padding: 25px;
+    background: rgba(255, 100, 100, 0.1);
+    border-radius: 10px;
+    border: 1px solid #ff6b6b;
+}
+
+.emergency-protocol h3 {
+    color: #ff6b6b;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.protocol-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.protocol-step {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    position: relative;
+}
+
+.step-number {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: #ff6b6b;
+    color: white;
+    border-radius: 50%;
+    line-height: 40px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.protocol-step p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .step {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .step-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .checklist-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .protocol-steps {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Adjust card container for mobile */
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="stars" id="stars"></div>
+        <div class="container">
+            <h1>Kampanye Privasi & Keamanan Data Pribadi</h1><br>
+            <p>By : Ellena Terison Purnomo</p>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#" class="nav-link active" data-page="home">Beranda</a></li>
+            <li><a href="#" class="nav-link" data-page="pengertian">Pengertian</a></li>
+            <li><a href="#" class="nav-link" data-page="argumentasi">Argumentasi</a></li>
+            <li><a href="#" class="nav-link" data-page="contoh">Contoh Kebocoran</a></li>
+            <li><a href="#" class="nav-link" data-page="pencegahan">Cara Mencegah</a></li>
+            <li><a href="#" class="nav-link" data-page="penegasan">Penegasan Ulang</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <h2>Selamat Datang di Kampanye Kami</h2>
+            <p>Website ini didedikasikan untuk meningkatkan kesadaran tentang pentingnya privasi dan keamanan data pribadi di era digital.</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Pengertian</h3>
+                    <p>Privasi dan keamanan data pribadi adalah hak fundamental setiap individu dalam era digital. Pahami makna dan pentingnya melindungi informasi pribadi Anda.</p>
+                    <a href="#" class="read-more" data-page="pengertian">Baca Selengkapnya</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Argumentasi</h3>
+                    <p>Mengapa privasi data begitu penting? Temukan argumen-argumen kuat mengapa kita semua perlu serius tentang melindungi data pribadi.</p>
+                    <a href="#" class="read-more" data-page="argumentasi">Baca Selengkapnya</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Contoh Kebocoran Data</h3>
+                    <p>Belajar dari kasus-kasus nyata kebocoran data yang pernah terjadi. Kisah-kisah ini menunjukkan betapa rentannya data pribadi kita.</p>
+                    <a href="#" class="read-more" data-page="contoh">Baca Selengkapnya</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Penegasan Ulang</h3>
+                    <p>Sebuah penegasan tentang pentingnya menjaga data pribadi dan langkah-langkah yang dapat kita ambil bersama untuk melindunginya.</p>
+                    <a href="#" class="read-more" data-page="penegasan">Baca Selengkapnya</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pengertian Page -->
+        <section id="pengertian" class="page">
+            <div class="content-page">
+                <h2>Pengertian Privasi dan Keamanan Data Pribadi</h2>
+                <p>Privasi dan keamanan data pribadi adalah hak asasi setiap individu yang harus dijaga dengan serius. 
+                    Di era digital ini, data pribadi sudah menjadi bagian penting dari kehidupan kita. Mulai dari nama 
+                    lengkap, alamat, nomor telepon, hingga riwayat transaksi, semuanya tersimpan di berbagai platform digital.
+                     Data-data tersebut bukan sekadar informasi biasa, melainkan identitas yang mencerminkan siapa kita. 
+                     Jika data tersebut jatuh ke tangan yang salah, maka dampaknya bisa sangat merugikan. Oleh karena itu, 
+                    menjaga privasi dan keamanan data pribadi adalah kewajiban bersama yang tidak boleh diabaikan. </p>
+                
+                <div class="image-gallery">
+                    <img src="c2a9d2c91bf4030980dd2ed9f5de5bd0.jpg" alt="Ilustrasi Privasi Data">
+                    <img src="3990d6a02f0d5137053ceaf82f340cfd.jpg" alt="Ilustrasi Keamanan Data">
+                    <img src="96486137c7b23a40cd312fcebd9cf38f.jpg" alt="Ilustrasi Perlindungan Digital">
+                </div>
+                
+                <a href="#" class="read-more back-button">Kembali ke Beranda</a>
+            </div>
+        </section>
+        
+        <!-- Argumentasi Page -->
+        <section id="argumentasi" class="page">
+            <div class="content-page">
+                <h2>Argumentasi Pentingnya Privasi Data</h2> <br>
+                <h3>Ada beberapa alasan mengapa privasi dan keamanan data pribadi sangat penting untuk diperhatikan.</h3><br>
+                
+            
+                
+                <h3>1. Pertama</h3>
+                <p>data pribadi yang bocor dapat menimbulkan kerugian finansial. Contohnya, banyak kasus penipuan online yang menggunakan identitas orang lain untuk mengajukan pinjaman daring ilegal. Korban akhirnya harus menanggung kerugian materi yang cukup besar akibat kelalaian dalam melindungi data pribadinya.</p>
+                <br>
+                <h3>2. Kedua</h3>
+                <p>penyalahgunaan data pribadi juga berdampak pada kerugian non-materi. Identitas yang dicuri bisa dipakai untuk merusak reputasi seseorang, akun media sosial diretas untuk menyebarkan konten yang merugikan, bahkan informasi pribadi dapat disebarkan tanpa izin sehingga menimbulkan rasa takut dan tidak aman.</p>
+                <br>
+                <div class="image-gallery">
+                    <img src="kebijakan-privasi-data-di-era-digital--tantangan-dan-perlindungan_thumb.jpg" alt="Privasi Penting">
+                    <img src="2061ceae4c2ab6059d0ea4eb15a0d0ae.jpg" alt="Hak Digital">
+                </div><br>
+
+                <h3>3. Ketiga</h3>
+                <p>menjaga data pribadi berarti melindungi diri dari ancaman kejahatan digital yang semakin canggih. 
+                    Pelaku kejahatan siber dapat menggunakan berbagai cara, mulai dari phishing, malware, hingga peretasan 
+                    sistem. Tanpa kesadaran dan langkah pencegahan yang baik, siapa pun bisa menjadi korban. Karena itu, kita harus mulai membiasakan diri dengan langkah-langkah sederhana, seperti menggunakan kata sandi yang kuat dan berbeda untuk setiap akun, mengaktifkan verifikasi dua langkah, tidak mudah memberikan data pribadi pada aplikasi yang tidak resmi, 
+                    serta selalu berhati-hati saat berbagi informasi di media sosial.</p>
+                    <br>
+                <h3>4. Keempat</h3>
+                <p>kesadaran menjaga privasi dan keamanan data pribadi merupakan bentuk tanggung jawab moral kita sebagai warga digital. Dunia maya adalah ruang publik yang harus digunakan dengan bijak. Dengan menghargai privasi diri sendiri maupun orang lain, kita dapat membangun ekosistem digital yang aman, sehat, dan saling melindungi.</p>
+                    <br>
+
+                
+                
+                
+                <a href="#" class="read-more back-button">Kembali ke Beranda</a>
+            </div>
+        </section>
+        
+        <!-- Contoh Kebocoran Page -->
+        <section id="contoh" class="page">
+            <div class="content-page">
+                <h2>Contoh Kasus Kebocoran Data Pribadi</h2>
+                <p>Berikut adalah beberapa contoh nyata kebocoran data yang pernah terjadi dan memberikan dampak signifikan:</p>
+                <br>
+                <h3>1. Kebocoran Data KPU (Komisi Pemilihan Umum)</h3><br>
+                <p>Apa yang terjadi? </p>
+                <p>Pada tahun 2020, sebuah situs bernama "Raffiory" mengklaim telah menjual data 
+                    279 juta penduduk Indonesia yang diduga bersumber dari database KPU. Data yang 
+                    bocor sangat lengkap, termasuk NIK, NKK, nama, tempat/tanggal lahir, 
+                    alamat, agama, status perkawinan, dan bahkan data biometrik seperti foto.</p>
+                <br>
+                <p>Dampak :</p>
+                <p>Data tersebut dapat digunakan untuk berbagai kejahatan siber seperti pembuatan 
+                    pinjaman online (pinjol) ilegal, penipuan (social engineering), pemalsuan dokumen,
+                     dan spam. Warga menjadi sangat rentan terhadap penipuan
+                     yang terlihat personal karena penipu mengetahui data pribadi korbannya.</p>
+                     <br>
+                <h3>2. Kebocoran Data BPJS Kesehatan</h3> <br>
+                <p>Kasus ini menyangkut data kesehatan yang merupakan jenis data yang sangat sensitif.</p>
+                <p>Apa yang terjadi? </p>
+                <p>Pada pertengahan 2021, data sekitar 279 juta peserta BPJS Kesehatan diduga bocor dan diperjualbelikan di dark web. Data yang dijual mencakup NIK, nama, tanggal lahir, alamat, email, nomor telepon, detail kelas asuransi, dan bahkan data nomor virtual account (VA).</p>
+                <br>
+                <p>Dampak :</p>
+                <br>
+                <p>Selain risiko penipuan biasa, kebocoran data kesehatan dapat menyebabkan diskriminasi, pemerasan, atau penolakan oleh perusahaan asuransi lain berdasarkan riwayat penyakit.</p><br>
+                
+                <h3>3. Kebocoran Data Tokopedia (2020)</h3>
+                <p>Apa yang terjadi? </p>
+                <p>Platform e-commerce terbesar di Indonesia, Tokopedia, mengalami kebocoran data yang masif. Data sekitar 91 juta pengguna dijual di sebuah forum peretasan. Data yang bocor termasuk nama lengkap, alamat email, nomor telepon, dan hash password.</p>
+                <br>
+                <p>Dampak :</p>
+                <p>Pengguna menjadi sasaran phishing, spam, dan penipuan berkedok promo Tokopedia. Banyak pengguna yang menerima SMS atau telepon penipuan yang sangat meyakinkan karena penipu mengetahui nama dan riwayat transaksi mereka.</p>
+                Penyebab: Menurut investigasi, penyebabnya adalah kerentanan keamanan pada sistem internal Tokopedia yang berhasil dieksploitasi oleh penjahat siber.
+                <div class="image-gallery">
+                    <img src="77ff14faefaf9d05a347c08cd42856b7.jpg" alt Ilustrasi Kebocoran Data">
+                    <img src="1fe73923ea9179cd3e7fcc7dfad3b871.jpg" alt="Ilustrasi Peretasan">
+                    <img src="b7c059068f5e4e1b90bd21cdf385bd45_1.jpg" alt="Ilustrasi Kebocoran">
+                </div>
+                
+                <h3>4. Kebocoran Data BRI Life</h3>
+                <p>Apa yang terjadi? Pada akhir 2022, data nasabah BRI Life (anak perusahaan Bank BRI di bidang asuransi) diduga bocor. Data yang terekspos mencapai 18 GB, berisi informasi pribadi nasabah seperti nama, NIK, NPWP, nomor telepon, email, alamat, dan informasi polis asuransi.</p>
+                <br>
+               <p> Dampak: Nasabah menghadapi risiko penipuan finansial yang sangat terarah (targeted scam), pemalsuan identitas untuk pengajuan klaim palsu, atau social engineering.</p>
+               <p>Penyebab (diduga): Kesalahan konfigurasi server (misconfigured server) yang membuat database dapat diakses secara publik tanpa perlindungan kata sandi yang memadai.</p>                
+
+
+
+
+                <div class="image-gallery" id="user-images">
+                    <!-- Ruang untuk menempel gambar -->
+                
+                </div>
+                
+                <a href="#" class="read-more back-button">Kembali ke Beranda</a>
+            </div>
+        </section>
+        
+        <!-- Penegasan Ulang Page -->
+        <section id="penegasan" class="page">
+            <div class="content-page">
+                <h2>Penegasan Ulang: Pentingnya Melindungi Data Pribadi</h2>
+                <p>Setelah kita melihat bagaimana data pribadi bisa disalahgunakan baik secara finansial maupun psikologis satu hal yang jelas: privasi bukan sekadar kata besar, tapi sesuatu yang sangat dekat dengan kehidupan kita sehari-hari. Orang tua kita, teman kita, bahkan diri kita sendiri bisa dirugikan jika informasi yang seharusnya pribadi menjadi terbuka. Kita bicara soal identitas, nama, foto, lokasi, nomor telepon yang bagi sebagian orang mungkin dianggap “biasa saja” tapi semuanya itu bisa dimanfaatkan untuk kejahatan digital, penipuan, bahkan merusak reputasi.
+
+Setiap kita punya tanggung jawab. Kita bisa mulai dari hal kecil tidak membagikan data pribadi sembarangan di media sosial, memakai kata sandi yang kuat dan berbeda, mengaktifkan autentikasi dua langkah, memeriksa keamanan aplikasi sebelum memasukkan informasi pribadi. Jika kita lalai sedikit saja, akibatnya bisa besar. Dan kalau kita semua bertindak bijak, bersama-sama, maka pemanfaatan teknologi akan tetap membawa manfaat, bukan malah membawa ketakutan.
+
+Privasi itu hak, keamanan data pribadi itu kebutuhan. Mari kita lindungi data kita sebagaimana kita menjaga barang berhargâ lain. Kita layak merasa aman ketika memakai teknologi, karena hak atas privasi adalah bagian dari martabat kita sebagai manusia. Jangan sampai kita menjadi korban karena kita tidak tahu, tidak peduli, atau tidak waspada.</p>
+                <br>
+
+                  <div class="image-gallery">
+                    <img src="b7c059068f5e4e1b90bd21cdf385bd45_1.jpg" alt="Perlindungan Data">
+                    <img src="1fe73923ea9179cd3e7fcc7dfad3b871.jpg" alt="Masa Depan Aman">
+                </div>
+                <br>
+                <p>Privasi data bukan hanya tentang menyembunyikan informasi, tetapi tentang:</p>
+                <ul>
+                    <li>Hak untuk mengontrol informasi pribadi kita</li>
+                    <li>Membangun kepercayaan dalam interaksi digital</li>
+                    <li>Melindungi diri dari potensi bahaya dan kerugian</li>
+                    <li>Mempertahankan otonomi dan kebebasan individu</li>
+                </ul>
+                
+                <p>Kita semua memiliki peran dalam melindungi data pribadi, baik sebagai individu, bisnis, maupun pemerintah. Langkah-langkah seperti menggunakan kata sandi yang kuat, mengaktifkan autentikasi dua faktor, dan berhati-hati dalam berbagi informasi online adalah langkah awal yang penting.</p>
+                
+              <br>
+                
+                <a href="#" class="read-more back-button">Kembali ke Beranda</a>
+            </div>
+        </section>
+    </main>
+    
+    
+
+<!-- Tambahkan di home page card-container -->
+<div class="card">
+    <h3>Cara Mencegah</h3>
+    <p>Pelajari strategi dan langkah-langkah praktis untuk mencegah kebocoran data pribadi Anda.</p>
+    <a href="#" class="read-more" data-page="pencegahan">Baca Selengkapnya</a>
+</div>
+
+<!-- Halaman Pencegahan Baru -->
+<section id="pencegahan" class="page">
+    <div class="content-page">
+        <h2>Cara Mencegah Kebocoran Data Pribadi</h2>
+        <p>Berikut adalah langkah-langkah praktis yang dapat Anda terapkan untuk melindungi data pribadi dari kebocoran:</p>
+        
+        <div class="prevention-steps">
+            <div class="step">
+                <div class="step-icon">🔐</div>
+                <div class="step-content">
+                    <h3>Manajemen Password yang Aman</h3>
+                    <ul>
+                        <li>Gunakan password yang kuat (minimal 12 karakter dengan kombinasi huruf, angka, dan simbol)</li>
+                        <li>Jangan gunakan password yang sama untuk multiple akun</li>
+                        <li>Gunakan password manager seperti Bitwarden atau LastPass</li>
+                        <li>Ubah password secara berkala (setiap 3-6 bulan)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">🛡️</div>
+                <div class="step-content">
+                    <h3>Aktifkan Two-Factor Authentication (2FA)</h3>
+                    <ul>
+                        <li>Selalu aktifkan 2FA untuk akun penting (email, media sosial, perbankan)</li>
+                        <li>Gunakan aplikasi authenticator (Google Authenticator, Authy) daripada SMS</li>
+                        <li>Simpan backup codes di tempat yang aman</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">📧</div>
+                <div class="step-content">
+                    <h3>Waspada Terhadap Phishing</h3>
+                    <ul>
+                        <li>Jangan klik link mencurigakan di email atau SMS</li>
+                        <li>Periksa alamat email pengirim dan URL website</li>
+                        <li>Jangan berikan informasi sensitif melalui email</li>
+                        <li>Gunakan email berbeda untuk akun penting dan registrasi biasa</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">📱</div>
+                <div class="step-content">
+                    <h3>Keamanan Perangkat</h3>
+                    <ul>
+                        <li>Update sistem operasi dan aplikasi secara berkala</li>
+                        <li>Gunakan antivirus dan firewall</li>
+                        <li>Hindari menggunakan WiFi publik untuk transaksi penting</li>
+                        <li>Gunakan VPN ketika mengakses internet di jaringan publik</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">🔍</div>
+                <div class="step-content">
+                    <h3>Pengaturan Privasi Media Sosial</h3>
+                    <ul>
+                        <li>Batasi informasi pribadi yang dibagikan di media sosial</li>
+                        <li>Review pengaturan privasi secara berkala</li>
+                        <li>Hindari membagikan lokasi real-time</li>
+                        <li>Jangan menerima pertemanan dari orang tidak dikenal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">💳</div>
+                <div class="step-content">
+                    <h3>Transaksi Online yang Aman</h3>
+                    <ul>
+                        <li>Gunakan kartu kredit daripada debit untuk transaksi online</li>
+                        <li>Pastikan website menggunakan HTTPS</li>
+                        <li>Monitor transaksi bank secara rutin</li>
+                        <li>Gunakan virtual account atau dompet digital untuk pembayaran</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="security-checklist">
+            <h3>✅ Checklist Keamanan Data Pribadi</h3>
+            <div class="checklist-grid">
+                <div class="checklist-category">
+                    <h4>Password & Akun</h4>
+                    <div class="checklist-item">✓ Password kuat dan unik</div>
+                    <div class="checklist-item">✓ 2FA diaktifkan</div>
+                    <div class="checklist-item">✓ Password manager digunakan</div>
+                </div>
+                
+                <div class="checklist-category">
+                    <h4>Perangkat</h4>
+                    <div class="checklist-item">✓ OS dan aplikasi terupdate</div>
+                    <div class="checklist-item">✓ Antivirus aktif</div>
+                    <div class="checklist-item">✓ Backup rutin</div>
+                </div>
+                
+                <div class="checklist-category">
+                    <h4>Kebiasaan Online</h4>
+                    <div class="checklist-item">✓ Waspada phishing</div>
+                    <div class="checklist-item">✓ Privasi media sosial terkontrol</div>
+                    <div class="checklist-item">✓ Hindari WiFi publik</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="emergency-protocol">
+            <h3>🚨 Protokol Darurat Jika Data Bocor</h3>
+            <div class="protocol-steps">
+                <div class="protocol-step">
+                    <span class="step-number">1</span>
+                    <p>Segera ubah password untuk semua akun penting</p>
+                </div>
+                <div class="protocol-step">
+                    <span class="step-number">2</span>
+                    <p>Hubungi bank jika data finansial terlibat</p>
+                </div>
+                <div class="protocol-step">
+                    <span class="step-number">3</span>
+                    <p>Laporkan ke pihak berwajib dan Otoritas Perlindungan Data</p>
+                </div>
+                <div class="protocol-step">
+                    <span class="step-number">4</span>
+                    <p>Monitor aktivitas mencurigakan di akun-akun Anda</p>
+                </div>
+            </div>
+        </div>
+        
+        <a href="#" class="read-more back-button">Kembali ke Beranda</a>
+    </div>
+</section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Lucinee_Elaraa</p>
+            
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript untuk navigasi dan efek bintang
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigasi antar halaman
+            const navLinks = document.querySelectorAll('.nav-link, .read-more');
+            const pages = document.querySelectorAll('.page');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Jika tombol kembali
+                    if(this.classList.contains('back-button')) {
+                        targetPage = 'home';
+                    }
+                    
+                    // Sembunyikan semua halaman
+                    pages.forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    
+                    // Tampilkan halaman target
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    // Update navigasi aktif
+                    document.querySelectorAll('.nav-link').forEach(nav => {
+                        nav.classList.remove('active');
+                        if(nav.getAttribute('data-page') === targetPage) {
+                            nav.classList.add('active');
+                        }
+                    });
+                    
+                    // Scroll ke atas
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Membuat efek bintang
+            const starsContainer = document.getElementById('stars');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Posisi acak
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                // Ukuran acak
+                const size = Math.random() * 3;
+                
+                // Durasi animasi acak
+                const duration = Math.random() * 5 + 3;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        });
+    </script>
+</body>
+</html>
